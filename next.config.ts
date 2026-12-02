@@ -10,6 +10,8 @@ const nextConfig: NextConfig = {
   async rewrites() {
     return [
       { source: '/mp/:path*', destination: 'https://api-js.mixpanel.com/:path*' },
+      // Qrio Pro offer page: plain HTML in public/pro.html, so copy changes ship with a site deploy, no app build.
+      { source: '/pro', destination: '/pro.html' },
     ]
   },
   async redirects() {
