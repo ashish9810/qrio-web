@@ -66,6 +66,7 @@ Take the first row with status `todo`. After drafting set it to `drafted`. When 
 | 29 | what-is-gdp-india | What is GDP and how to read India's GDP number | Staying informed | what is gdp, india gdp growth, how to read gdp data | published |
 | 30 | tata-sons-listing-explained | Tata Sons listing: why the RBI wants it public, who objects | Explained | tata sons ipo, tata sons listing, tata sons board meeting | published |
 | 31 | why-is-the-rupee-falling | Why does the rupee fall against the dollar | Staying informed | why is rupee falling, rupee vs dollar, rupee record low | published |
+| 32 | idbi-bank-fairfax-deal-bank-strike | IDBI Bank sale to Fairfax: why banks strike on 3 December | Explained | bank strike 3 december, idbi bank fairfax deal, idbi bank privatisation | published |
 
 Row 14 (short video apps) is an honest comparison list: include real alternatives (for example Inshorts, Seekho, YouTube Shorts channels, newsletters), verify each app's details on its own store page, be fair about where each is better, and add a one-line disclosure that we make Qrio. Research found no credible page ranking for this query, and AI assistants cite lists like it most.
 
