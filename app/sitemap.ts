@@ -12,6 +12,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   return [
     { url: SITE_URL, lastModified: now, changeFrequency: 'weekly', priority: 1 },
+    { url: `${SITE_URL}/pro`, lastModified: now, changeFrequency: 'weekly' as const, priority: 0.7 },
     // The blog only exists in the sitemap once the first post is published.
     ...(posts.length > 0
       ? [
