@@ -68,6 +68,7 @@ Take the first row with status `todo`. After drafting set it to `drafted`. When 
 | 31 | why-is-the-rupee-falling | Why does the rupee fall against the dollar | Staying informed | why is rupee falling, rupee vs dollar, rupee record low | published |
 | 32 | idbi-bank-fairfax-deal-bank-strike | IDBI Bank sale to Fairfax: why banks strike on 3 December | Explained | bank strike 3 december, idbi bank fairfax deal, idbi bank privatisation | published |
 | 33 | what-is-gmp-in-ipo | What is GMP in an IPO, and should you trust it | Staying informed | what is gmp in ipo, ipo gmp, grey market premium | published |
+| 34 | what-is-fiscal-deficit-india | What is fiscal deficit, and why India's number matters | Staying informed | what is fiscal deficit, fiscal deficit india 2026-27, fiscal deficit vs revenue deficit | published |
 
 Row 14 (short video apps) is an honest comparison list: include real alternatives (for example Inshorts, Seekho, YouTube Shorts channels, newsletters), verify each app's details on its own store page, be fair about where each is better, and add a one-line disclosure that we make Qrio. Research found no credible page ranking for this query, and AI assistants cite lists like it most.
 
