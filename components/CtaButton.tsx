@@ -22,9 +22,15 @@ const subscribeNoop = () => () => {}
 export default function CtaButton({
   location,
   small = false,
+  label,
+  utm,
 }: {
   location: CtaLocation
   small?: boolean
+  /** Button text, when a page needs its own wording (defaults to CTA.playStore). */
+  label?: string
+  /** Fixed tags for this button (e.g. news pages), used instead of the visitor's own. */
+  utm?: { source: string; campaign: string }
 }) {
   const { platform, showPlayStore, openModal, device, openSendToPhone } = useEarlyAccess()
   const className = `btn${small ? ' btn-sm' : ''}`
@@ -32,8 +38,8 @@ export default function CtaButton({
   // The plain link on the server, the campaign-tagged link once in the browser.
   const href = useSyncExternalStore(
     subscribeNoop,
-    () => getAppUrl(location, getUtm(), getWebId(), detectDevice().device === 'android'),
-    () => playStoreUrl(location),
+    () => getAppUrl(location, utm ?? getUtm(), getWebId(), detectDevice().device === 'android'),
+    () => playStoreUrl(location, utm),
   )
 
   const clickProps = { location, platform_detected: platform, device_class: device.device, detect_method: device.method }
@@ -53,7 +59,7 @@ export default function CtaButton({
           openSendToPhone(location, e.currentTarget)
         }}
       >
-        {CTA.playStore}
+        {label ?? CTA.playStore}
       </a>
     )
   }

@@ -3,12 +3,17 @@ import { getActiveCategories, getStories } from '@/lib/archive'
 import { getAllPosts } from '@/lib/blog'
 import { AUTHOR, SITE_URL } from '@/lib/content'
 import { activeTopics, getReels, reelsIn } from '@/lib/watch'
+import { getNewsFeed } from '@/lib/news'
 
-export default function sitemap(): MetadataRoute.Sitemap {
+// News stories come from the database, so the sitemap refreshes every hour.
+export const revalidate = 3600
+
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const now = new Date()
   const posts = getAllPosts().filter((p) => p.status === 'published')
   const stories = getStories()
   const reels = getReels()
+  const news = await getNewsFeed(14)
 
   return [
     { url: SITE_URL, lastModified: now, changeFrequency: 'weekly', priority: 1 },
@@ -57,6 +62,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
           })),
         ]
       : []),
+    // Qrio News: the index plus each story from the last 14 days.
+    { url: `${SITE_URL}/news`, lastModified: news[0]?.published_at ?? now, changeFrequency: 'hourly' as const, priority: 0.8 },
+    ...news.map((n) => ({
+      url: `${SITE_URL}/news/${n.slug}`,
+      lastModified: n.published_at,
+      changeFrequency: 'daily' as const,
+      priority: 0.7,
+    })),
     { url: `${SITE_URL}/press`, changeFrequency: 'monthly' as const, priority: 0.5 },
     { url: `${SITE_URL}${AUTHOR.path}`, changeFrequency: 'monthly' as const, priority: 0.4 },
     {

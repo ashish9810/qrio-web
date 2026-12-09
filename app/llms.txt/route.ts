@@ -32,6 +32,7 @@ export function GET() {
     ...(getReels().length > 0
       ? [`- [Watch](${SITE_URL}/watch): ${getReels().length} one-minute reels with transcripts, on ${activeTopics().map((t) => t.label.toLowerCase()).join(', ')}`]
       : []),
+    `- [News](${SITE_URL}/news): trending geopolitics, startups and business news, explained in a few minutes`,
     `- [What is Qrio (facts and press kit)](${SITE_URL}/press)`,
     `- [Get the app on Google Play](${PLAY_STORE_URL})`,
     `- [Delete your account and data](${SITE_URL}/delete-account)`,

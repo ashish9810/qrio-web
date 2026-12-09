@@ -19,7 +19,7 @@ export const Events = {
   phonePageChoice: 'Web Phone Page Choice',
 } as const
 
-export type CtaLocation = 'header' | 'hero' | 'final' | 'blog' | 'story' | 'sticky' | 'watch'
+export type CtaLocation = 'header' | 'hero' | 'final' | 'blog' | 'story' | 'sticky' | 'watch' | 'news'
 
 type Props = Record<string, string | number | boolean>
 type Mixpanel = typeof import('mixpanel-browser').default
