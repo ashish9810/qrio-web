@@ -70,6 +70,7 @@ Take the first row with status `todo`. After drafting set it to `drafted`. When 
 | 33 | what-is-gmp-in-ipo | What is GMP in an IPO, and should you trust it | Staying informed | what is gmp in ipo, ipo gmp, grey market premium | published |
 | 34 | what-is-fiscal-deficit-india | What is fiscal deficit, and why India's number matters | Staying informed | what is fiscal deficit, fiscal deficit india 2026-27, fiscal deficit vs revenue deficit | published |
 | 35 | spicejet-flights-suspended-explained | SpiceJet flights suspended: what happened and what comes next | Explained | spicejet flights suspended, spicejet refund, spicejet news | published |
+| 36 | sensex-vs-nifty | Sensex vs Nifty: what they are and how to read them | Staying informed | sensex vs nifty, difference between sensex and nifty, what is nifty 50 | published |
 
 Row 14 (short video apps) is an honest comparison list: include real alternatives (for example Inshorts, Seekho, YouTube Shorts channels, newsletters), verify each app's details on its own store page, be fair about where each is better, and add a one-line disclosure that we make Qrio. Research found no credible page ranking for this query, and AI assistants cite lists like it most.
 
