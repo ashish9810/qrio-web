@@ -74,6 +74,7 @@ Take the first row with status `todo`. After drafting set it to `drafted`. When 
 | 37 | fii-vs-dii | FII vs DII: what they mean and how to read the daily data | Staying informed | fii dii data, fii and dii meaning, fii vs dii | published |
 | 38 | atomberg-ipo-explained | Atomberg IPO: what 132x demand bought and who is selling | Explained | atomberg ipo, atomberg ipo allotment status, atomberg ipo listing date | published |
 | 39 | how-ipo-allotment-works | How IPO allotment works in India, and why you missed out | Staying informed | ipo allotment process, how ipo allotment works, ipo allotment chances | published |
+| 40 | what-is-current-account-deficit | What is current account deficit, and how to read India's number | Staying informed | what is current account deficit, current account deficit india, cad meaning | published |
 
 Row 14 (short video apps) is an honest comparison list: include real alternatives (for example Inshorts, Seekho, YouTube Shorts channels, newsletters), verify each app's details on its own store page, be fair about where each is better, and add a one-line disclosure that we make Qrio. Research found no credible page ranking for this query, and AI assistants cite lists like it most.
 
