@@ -75,6 +75,7 @@ Take the first row with status `todo`. After drafting set it to `drafted`. When 
 | 38 | atomberg-ipo-explained | Atomberg IPO: what 132x demand bought and who is selling | Explained | atomberg ipo, atomberg ipo allotment status, atomberg ipo listing date | published |
 | 39 | how-ipo-allotment-works | How IPO allotment works in India, and why you missed out | Staying informed | ipo allotment process, how ipo allotment works, ipo allotment chances | published |
 | 40 | what-is-current-account-deficit | What is current account deficit, and how to read India's number | Staying informed | what is current account deficit, current account deficit india, cad meaning | published |
+| 41 | psu-bank-fdi-limit-49-percent-explained | PSU bank FDI to 49%: why bank shares fell on 21 December | Explained | psu bank fdi limit 49, why psu bank shares fell, banking corporate governance reforms bill 2026 | published |
 
 Row 14 (short video apps) is an honest comparison list: include real alternatives (for example Inshorts, Seekho, YouTube Shorts channels, newsletters), verify each app's details on its own store page, be fair about where each is better, and add a one-line disclosure that we make Qrio. Research found no credible page ranking for this query, and AI assistants cite lists like it most.
 
