@@ -1,5 +1,6 @@
 'use client'
 
+import { usePathname } from 'next/navigation'
 import { useSyncExternalStore } from 'react'
 import { APP_LIVE, CTA, playStoreUrl } from '@/lib/content'
 import { Events, getWebId, track, type CtaLocation } from '@/lib/analytics'
@@ -24,6 +25,7 @@ export default function CtaButton({
   small = false,
   label,
   utm,
+  to,
 }: {
   location: CtaLocation
   small?: boolean
@@ -31,15 +33,19 @@ export default function CtaButton({
   label?: string
   /** Fixed tags for this button (e.g. news pages), used instead of the visitor's own. */
   utm?: { source: string; campaign: string }
+  /** Route the app opens after install, for the plain link; the browser reads it from the address (lib/share.ts). */
+  to?: string
 }) {
   const { platform, showPlayStore, openModal, device, openSendToPhone } = useEarlyAccess()
+  // The header stays mounted between pages: this re-reads the link when the page changes.
+  usePathname()
   const className = `btn${small ? ' btn-sm' : ''}`
 
   // The plain link on the server, the campaign-tagged link once in the browser.
   const href = useSyncExternalStore(
     subscribeNoop,
     () => getAppUrl(location, utm ?? getUtm(), getWebId(), detectDevice().device === 'android'),
-    () => playStoreUrl(location, utm),
+    () => playStoreUrl(location, utm, undefined, undefined, undefined, { to }),
   )
 
   const clickProps = { location, platform_detected: platform, device_class: device.device, detect_method: device.method }

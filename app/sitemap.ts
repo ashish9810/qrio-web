@@ -4,6 +4,7 @@ import { getAllPosts } from '@/lib/blog'
 import { AUTHOR, SITE_URL } from '@/lib/content'
 import { activeTopics, getReels, reelsIn } from '@/lib/watch'
 import { getNewsFeed } from '@/lib/news'
+import { getLearnPaths } from '@/lib/learn'
 
 // News stories come from the database, so the sitemap refreshes every hour.
 export const revalidate = 3600
@@ -13,7 +14,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const posts = getAllPosts().filter((p) => p.status === 'published')
   const stories = getStories()
   const reels = getReels()
-  const news = await getNewsFeed(14)
+  const [news, learn] = await Promise.all([getNewsFeed(14), getLearnPaths()])
 
   return [
     { url: SITE_URL, lastModified: now, changeFrequency: 'weekly', priority: 1 },
@@ -70,6 +71,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: 'daily' as const,
       priority: 0.7,
     })),
+    // Book summaries and case studies (not each single idea).
+    ...learn.map((path) => ({ url: `${SITE_URL}${path}`, changeFrequency: 'monthly' as const, priority: 0.6 })),
     { url: `${SITE_URL}/press`, changeFrequency: 'monthly' as const, priority: 0.5 },
     { url: `${SITE_URL}${AUTHOR.path}`, changeFrequency: 'monthly' as const, priority: 0.4 },
     {

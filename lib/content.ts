@@ -37,6 +37,7 @@ export function playStoreUrl(
   webId?: string,
   reel?: string,
   open?: string,
+  share?: { s?: string; to?: string } | null,
 ) {
   const referrer = new URLSearchParams({
     utm_source: utm?.source || 'website',
@@ -54,6 +55,9 @@ export function playStoreUrl(
   if (reel) referrer.set('reel', reel)
   // A shared level: the app opens the Mind Hub after install.
   if (open) referrer.set('open', open)
+  // A shared idea or story: its share code, and the screen the app opens after install (lib/share.ts).
+  if (share?.s) referrer.set('s', share.s)
+  if (share?.to) referrer.set('to', share.to)
   return `${PLAY_STORE_URL}&referrer=${encodeURIComponent(referrer.toString())}`
 }
 

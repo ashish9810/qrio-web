@@ -3,6 +3,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import CtaButton from '@/components/CtaButton'
+import ShareOpened from '@/components/ShareOpened'
 import NewsBody, { Rich } from '@/components/NewsBody'
 import { getNewsArticle, getNewsFeed, newsUtm, summaryLines, timeAgo, type NewsBlock } from '@/lib/news'
 import { SITE_NAME, SITE_URL } from '@/lib/content'
@@ -158,6 +159,7 @@ export default async function NewsStoryPage({ params }: PageProps) {
     <article className="mx-auto max-w-[720px] px-5 py-10 md:py-16">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }} />
 
+      <ShareOpened />
       <nav aria-label="Breadcrumb" className="text-[13px] text-muted">
         <Link href="/" className="hover:text-ink">Home</Link> /{' '}
         <Link href="/news" className="hover:text-ink">News</Link>

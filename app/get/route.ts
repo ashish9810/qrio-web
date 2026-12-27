@@ -4,6 +4,7 @@ import { trackServer } from '@/lib/analytics-server'
 import { playStoreUrl, SITE_URL } from '@/lib/content'
 import { PREVIEW_BOTS } from '@/lib/device'
 import { clean, MIND_PREVIEW, openAppPage, PREVIEW, previewPage, type Preview } from '@/lib/shortLink'
+import { learnPath, shareCode, shareRoute, shareUtm } from '@/lib/share'
 import { getSupabase } from '@/lib/supabase'
 
 /**
@@ -30,6 +31,10 @@ import { getSupabase } from '@/lib/supabase'
  * video when installed; otherwise Play, and after install the app reads the
  * id from the install referrer and opens it (deferred deep link). Link
  * previews show that video's thumbnail and caption.
+ *
+ * One key idea or story: ?s=<share code> and ?to=<route> (lib/share.ts) go into
+ * the referrer and to the app. From a button on a /learn page the app is opened
+ * on that page's own address, so it lands on the same idea.
  */
 /** Title, caption and thumbnail of a published video, for its link preview. */
 async function reelPreview(id: string): Promise<Preview | null> {
@@ -65,9 +70,12 @@ const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
 export async function GET(request: Request) {
   const url = new URL(request.url)
   const params = url.searchParams
-  const source = clean(params.get('utm_source'))
-  const campaign = clean(params.get('utm_campaign'))
-  const medium = clean(params.get('utm_medium'))
+  const s = shareCode(params.get('s'))
+  const to = shareRoute(params.get('to'))
+  const shared = s ? shareUtm(to) : null
+  const source = clean(params.get('utm_source')) ?? shared?.source ?? null
+  const campaign = clean(params.get('utm_campaign')) ?? shared?.campaign ?? null
+  const medium = clean(params.get('utm_medium')) ?? shared?.medium ?? null
   const content = clean(params.get('utm_content'))
   // From the site's own buttons: where the button was and the visitor's
   // analytics id, so the install still credits that spot (see lib/appLink.ts).
@@ -78,11 +86,12 @@ export async function GET(request: Request) {
   // ?open=mind: a shared level. Opens the Mind Hub, not the feed.
   const open = params.get('open') === 'mind' ? 'mind' : undefined
   const target = playStoreUrl(
-    from || (reel || open ? 'share' : 'short_link'),
+    from || (reel || open || s ? 'share' : 'short_link'),
     { source, campaign, medium, content },
     webId || undefined,
     reel,
     open,
+    { s, to },
   )
   const ua = request.headers.get('user-agent') ?? ''
   if (PREVIEW_BOTS.test(ua)) {
@@ -97,7 +106,7 @@ export async function GET(request: Request) {
   // redirect is sent, so it never slows it down.
   after(() =>
     trackServer(Events.shortLinkOpen, {
-      via: from ? 'site_button' : reel ? 'video_share' : open ? 'level_share' : 'short_link',
+      via: from ? 'site_button' : reel ? 'video_share' : open ? 'level_share' : s ? 'content_share' : 'short_link',
       from: from || undefined,
       utm_source: source ?? undefined,
       utm_campaign: campaign ?? undefined,
@@ -106,6 +115,8 @@ export async function GET(request: Request) {
       device: /android/i.test(ua) ? 'android' : /iphone|ipad|ipod/i.test(ua) ? 'ios' : 'other',
       country: request.headers.get('x-vercel-ip-country') ?? undefined,
       web_id: webId || undefined,
+      share_code: s,
+      to,
     }),
   )
   if (/android/i.test(ua)) {
@@ -117,9 +128,13 @@ export async function GET(request: Request) {
     if (content) tags.set('utm_content', content)
     if (reel) tags.set('reel', reel)
     if (open) tags.set('open', open)
-    const query = tags.toString() ? `?${tags}` : ''
+    if (s) tags.set('s', s)
+    // A site button (from=...) on a /learn page opens that same page in the app.
+    const page = from ? learnPath(to) : null
+    if (to && !page) tags.set('to', to)
+    const query = page ? (s ? `?s=${s}` : '') : tags.toString() ? `?${tags}` : ''
     const intent =
-      `intent://www.qrioapp.in/get${query}#Intent;scheme=https;package=com.qrio.qrio;` +
+      `intent://www.qrioapp.in${page ?? '/get'}${query}#Intent;scheme=https;package=com.qrio.qrio;` +
       `S.browser_fallback_url=${encodeURIComponent(target)};end`
     return openAppPage(intent, target)
   }

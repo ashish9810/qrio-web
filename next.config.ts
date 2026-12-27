@@ -6,6 +6,10 @@ const nextConfig: NextConfig = {
   images: {
     qualities: [60, 75],
   },
+  // Files read from disk while drawing the share images of /learn pages.
+  outputFileTracingIncludes: {
+    '/og/learn/**': ['./public/learn/*', './assets/Fraunces-SemiBold.ttf'],
+  },
   // Website analytics go to Mixpanel through this site, so ad blockers do not drop them.
   async rewrites() {
     return [

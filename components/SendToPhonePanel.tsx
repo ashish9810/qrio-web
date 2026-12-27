@@ -1,7 +1,7 @@
 'use client'
 
 import { useEffect, useRef, useState } from 'react'
-import { SEND_TO_PHONE, WHATSAPP_COMMUNITY_URL, playStoreUrl } from '@/lib/content'
+import { SEND_TO_PHONE, WHATSAPP_COMMUNITY_URL } from '@/lib/content'
 import { Events, getWebId, track, type CtaLocation } from '@/lib/analytics'
 import { getAppUrl, phoneUrl } from '@/lib/appLink'
 import type { DeviceResult } from '@/lib/device'
@@ -202,7 +202,7 @@ export default function SendToPhonePanel({
             </div>
             <p className="mt-6 text-center">
               <a
-                href={playStoreUrl(location, getUtm(), getWebId())}
+                href={getAppUrl(location, getUtm(), getWebId())}
                 target="_blank"
                 rel="noopener"
                 onClick={() => track(Events.playWebClick, { location, where })}

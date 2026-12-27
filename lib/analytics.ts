@@ -17,9 +17,11 @@ export const Events = {
   playWebClick: 'Web Play Web Click',
   phonePageOpen: 'Web Phone Page Open',
   phonePageChoice: 'Web Phone Page Choice',
+  // Same name as in the app's own event log, so a share can be followed from send to install.
+  shareLinkOpened: 'Share Link Opened',
 } as const
 
-export type CtaLocation = 'header' | 'hero' | 'final' | 'blog' | 'story' | 'sticky' | 'watch' | 'news'
+export type CtaLocation = 'header' | 'hero' | 'final' | 'blog' | 'story' | 'sticky' | 'watch' | 'news' | 'learn'
 
 type Props = Record<string, string | number | boolean>
 type Mixpanel = typeof import('mixpanel-browser').default

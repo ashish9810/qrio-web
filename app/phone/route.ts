@@ -3,6 +3,7 @@ import { Events } from '@/lib/analytics'
 import { trackServer } from '@/lib/analytics-server'
 import { playStoreUrl, SEND_TO_PHONE, SITE_URL, WHATSAPP_COMMUNITY_URL } from '@/lib/content'
 import { classifyRequest, type PhoneDecision } from '@/lib/device'
+import { routeKind, shareCode, shareRoute } from '@/lib/share'
 import { clean, esc, PREVIEW, previewPage } from '@/lib/shortLink'
 
 /**
@@ -18,7 +19,8 @@ import { clean, esc, PREVIEW, previewPage } from '@/lib/shortLink'
  *   Anything else -> Google Play first, WhatsApp community second.
  *
  * Query (kept short for a low-density QR): s = utm_source, c = utm_campaign,
- * f = which button, w = web_id. The install referrer then reads
+ * f = which button, w = web_id, and on a shared page k = share code and
+ * t = route (lib/share.ts), where utm_medium is the kind of share. The install referrer then reads
  * utm_source=<s> utm_medium=site_qr utm_term=site_<f> web_id=<w>.
  */
 
@@ -30,14 +32,16 @@ const HEADERS = {
   'x-robots-tag': 'noindex',
 }
 
-type Tags = { source: string; campaign: string | null; from: string; webId: string }
+type Tags = { source: string; campaign: string | null; from: string; webId: string; code?: string; to?: string }
 
 /** /get link that carries the QR's tags; /get handles the app-or-Play step. */
 function getLink(t: Tags) {
-  const q = new URLSearchParams({ utm_source: t.source, utm_medium: 'site_qr' })
+  const q = new URLSearchParams({ utm_source: t.source, utm_medium: (t.code && routeKind(t.to)) || 'site_qr' })
   if (t.campaign) q.set('utm_campaign', t.campaign)
   q.set('from', t.from)
   if (t.webId) q.set('web_id', t.webId)
+  if (t.code) q.set('s', t.code)
+  if (t.to) q.set('to', t.to)
   return `/get?${q}`
 }
 
@@ -113,6 +117,8 @@ export async function GET(request: Request) {
     campaign: clean(params.get('c') ?? params.get('utm_campaign')),
     from: (params.get('f') ?? params.get('from') ?? '').replace(/[^a-z0-9_]/gi, '').slice(0, 30) || 'qr',
     webId: (params.get('w') ?? params.get('web_id') ?? '').replace(/[^a-f0-9]/gi, '').slice(0, 32),
+    code: shareCode(params.get('k')),
+    to: shareRoute(params.get('t')),
   }
   const decision = classifyRequest(request.headers)
 
