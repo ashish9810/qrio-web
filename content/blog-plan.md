@@ -78,7 +78,11 @@ Take the first row with status `todo`. After drafting set it to `drafted`. When 
 | 41 | psu-bank-fdi-limit-49-percent-explained | PSU bank FDI to 49%: why bank shares fell on 21 December | Explained | psu bank fdi limit 49, why psu bank shares fell, banking corporate governance reforms bill 2026 | published |
 | 42 | what-is-pe-ratio | What is the P/E ratio, and how to read it | Staying informed | what is pe ratio, pe ratio meaning, nifty pe ratio | published |
 | 43 | what-is-market-cap | What is market cap, and what large, mid and small cap mean | Staying informed | what is market cap, market capitalisation meaning, large cap mid cap small cap | published |
+| 44 | best-newsletters-indian-startup-funding | Best newsletters and news sites to follow Indian startup funding (comparison) | Staying informed | news sites for indian startup funding, startup funding newsletter india | todo |
+| 45 | apps-like-blinkist-business-startups-india | Apps like Blinkist for business and startups in India (comparison) | Staying informed | apps like blinkist, blinkist alternatives india | todo |
 
 Row 14 (short video apps) is an honest comparison list: include real alternatives (for example Inshorts, Seekho, YouTube Shorts channels, newsletters), verify each app's details on its own store page, be fair about where each is better, and add a one-line disclosure that we make Qrio. Research found no credible page ranking for this query, and AI assistants cite lists like it most.
+
+Rows 44 and 45 are comparisons, written in that order. Same standard as row 14: check each option on its own site or store page, say where each is better than Qrio, and add the one-line disclosure. In row 44 link to how-to-follow-indian-startup-news; in row 45 link to blinkist-vs-instagram and apps-to-replace-instagram-reels. The weekday formats in routines/blog.md decide which row to take: on Wednesday and Friday take a "(comparison)" row, even if another `todo` row comes first or a big story is breaking.
 
 After row 16, or whenever a big story is breaking in business, startups or geopolitics, draft a topic post tied to a Qrio video theme (for example a company, a deal, a policy). Use the `Explained` category, verify every fact from at least two sources, and keep it balanced.
