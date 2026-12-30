@@ -3,6 +3,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import ArticleMarkdown from '@/components/ArticleMarkdown'
+import InlineAppCta, { splitForCta } from '@/components/InlineAppCta'
 import StoryCard from '@/components/StoryCard'
 import ReadDepth from '@/components/ReadDepth'
 import StoryCta from '@/components/StoryCta'
@@ -127,9 +128,24 @@ export default async function StoryPage({ params }: PageProps) {
       )}
 
       <div className="mt-9">
-        <div className="prose-qrio">
-          <ArticleMarkdown markdown={story.body} />
-        </div>
+        {(() => {
+          const parts = splitForCta(story.body)
+          return parts ? (
+            <>
+              <div className="prose-qrio">
+                <ArticleMarkdown markdown={parts[0]} />
+              </div>
+              <InlineAppCta location="story_inline" />
+              <div className="prose-qrio">
+                <ArticleMarkdown markdown={parts[1]} />
+              </div>
+            </>
+          ) : (
+            <div className="prose-qrio">
+              <ArticleMarkdown markdown={story.body} />
+            </div>
+          )
+        })()}
       </div>
 
       {story.sources.length > 0 && (

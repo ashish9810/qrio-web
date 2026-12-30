@@ -5,6 +5,7 @@ import BlogCard from '@/components/BlogCard'
 import BlogCta from '@/components/BlogCta'
 import RelatedReels from '@/components/RelatedReels'
 import BlogMarkdown from '@/components/BlogMarkdown'
+import InlineAppCta, { splitForCta } from '@/components/InlineAppCta'
 import ReadDepth from '@/components/ReadDepth'
 import StoryCard from '@/components/StoryCard'
 import { getStories } from '@/lib/archive'
@@ -131,7 +132,18 @@ export default async function BlogPost({ params }: PageProps) {
       </p>
 
       <div className="mt-9">
-        <BlogMarkdown>{post.body}</BlogMarkdown>
+        {(() => {
+          const parts = splitForCta(post.body)
+          return parts ? (
+            <>
+              <BlogMarkdown>{parts[0]}</BlogMarkdown>
+              <InlineAppCta location="blog_inline" />
+              <BlogMarkdown>{parts[1]}</BlogMarkdown>
+            </>
+          ) : (
+            <BlogMarkdown>{post.body}</BlogMarkdown>
+          )
+        })()}
       </div>
 
       {post.faq.length > 0 && (

@@ -21,7 +21,7 @@ export const Events = {
   shareLinkOpened: 'Share Link Opened',
 } as const
 
-export type CtaLocation = 'header' | 'hero' | 'final' | 'blog' | 'story' | 'sticky' | 'watch' | 'news' | 'learn'
+export type CtaLocation = 'header' | 'hero' | 'final' | 'blog' | 'story' | 'sticky' | 'watch' | 'news' | 'learn' | 'blog_inline' | 'story_inline'
 
 type Props = Record<string, string | number | boolean>
 type Mixpanel = typeof import('mixpanel-browser').default
