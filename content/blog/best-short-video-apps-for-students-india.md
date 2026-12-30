@@ -1,7 +1,7 @@
 ---
 title: "Useful short video apps for students in India"
-seoTitle: "Best short video learning apps for students in India"
-description: "Short video apps for students in India that are actually useful, compared honestly: YouTube, Khan Academy, Seekho, PW Gyaan-E, TED and Qrio, with costs."
+seoTitle: "6 best short video learning apps for students in India"
+description: "Free short video apps that actually help students in India: Khan Academy, YouTube, Seekho, PW Gyaan-E, TED and Qrio, compared on cost and what each is best for."
 date: 2026-11-27
 category: Staying informed
 format: comparison

@@ -1,7 +1,7 @@
 ---
 title: "Apps to replace your Instagram scroll when you want to feel smarter"
-seoTitle: "Apps to replace Instagram scrolling that make you smarter"
-description: "Apps to swap for the Instagram short-video feed: news in 60 words, Wikipedia, TED, book summaries and more, with what each costs you in time and money."
+seoTitle: "8 apps to replace Instagram Reels that make you smarter"
+description: "Bored of endless Reels? 8 free or cheap apps to scroll instead: Inshorts, Wikipedia, TED, Blinkist, Duolingo and more, with the time and cost of each."
 date: 2026-10-23
 category: Doomscrolling
 status: published
