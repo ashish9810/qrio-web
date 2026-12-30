@@ -67,7 +67,7 @@ export default function Footer() {
           </li>
         </ul>
       </div>
-      {/* Launch directory badges (Launch Orbit, Newly Startup). Kept small and last so they never compete with the app links. */}
+      {/* Launch directory badges (Launch Orbit, Newly Startup, SaaSCity). Kept small and last so they never compete with the app links. */}
       <div className="mx-auto mt-6 flex max-w-[1100px] flex-wrap items-center gap-4 px-5">
         <a href="https://launchorbit.co" target="_blank" rel="noopener noreferrer">
           {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -105,6 +105,10 @@ export default function Footer() {
               <span style={{ color: '#7650D8' }}>Startup</span>
             </span>
           </span>
+        </a>
+        <a href="https://saascity.io" target="_blank" rel="noopener">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="https://saascity.io/badges/featured-dark.svg" alt="Featured on SaaSCity" width="150" height="54" />
         </a>
       </div>
     </footer>
