@@ -118,3 +118,64 @@ export async function getLearnPaths(): Promise<string[]> {
   const lists = await Promise.allSettled([getAll('book'), getAll('case')])
   return lists.flatMap((l) => (l.status === 'fulfilled' ? l.value.map((i) => `/learn/${i.kind}/${i.slug}`) : []))
 }
+
+/** One block of reader text: a paragraph, a small heading or a pull quote. */
+export type ReadBlock = { type: 'p' | 'h' | 'pull'; text: string }
+/** A picture card from the reader that works as text: a big number, or numbered steps. */
+export type ReadPic =
+  | { type: 'big'; v: string; cap: string | null }
+  | { type: 'steps'; title: string | null; items: [string, string][] }
+export type ReadPage = { blocks: ReadBlock[]; pic: ReadPic | null }
+export type FreeRead = {
+  /** The free first idea or chapter in full. */
+  first: { n: number; title: string; headline: string | null; pages: ReadPage[] }
+  /** The start of the second one, cut short (the app shows the rest). */
+  next: { n: number; title: string; pages: ReadPage[] } | null
+}
+
+const keepMarks = (v: unknown) => (typeof v === 'string' && v.replace(/==/g, '').replace(/\s+/g, ' ').trim()) || null
+
+function readPages(v: unknown): ReadPage[] {
+  return arr(v).map((p) => {
+    const blocks = arr(p.blocks).flatMap((b): ReadBlock[] => {
+      const t = keepMarks(b.text)
+      const type = b.type === 'h' || b.type === 'pull' ? b.type : 'p'
+      return t ? [{ type, text: t }] : []
+    })
+    const raw = obj(p.pic)
+    let pic: ReadPic | null = null
+    if (raw.type === 'big' && text(raw.v)) pic = { type: 'big', v: text(raw.v)!, cap: text(raw.cap) }
+    if (raw.type === 'steps' && Array.isArray(raw.items)) {
+      const items = (raw.items as unknown[]).flatMap((i): [string, string][] =>
+        Array.isArray(i) && text(i[1]) ? [[String(i[0] ?? ''), text(i[1])!]] : [],
+      )
+      if (items.length) pic = { type: 'steps', title: text(raw.title), items }
+    }
+    return { blocks, pic }
+  })
+}
+
+/**
+ * The free first part (the same one the app gives away) plus a short start of
+ * the second, from the public reader functions. Null when it cannot be read,
+ * so the page falls back to the outline.
+ */
+export const getFreeRead = cache(async (item: LearnItem): Promise<FreeRead | null> => {
+  const fn = item.kind === 'book' ? 'get_book_unit' : 'get_case_unit'
+  const arg = item.kind === 'book' ? 'p_unit' : 'p_chapter'
+  const sb = getSupabase()
+  const [a, b] = await Promise.all([
+    sb.rpc(fn, { p_slug: item.slug, [arg]: 1 }),
+    sb.rpc(fn, { p_slug: item.slug, [arg]: 2 }),
+  ])
+  const one = obj(a.data)
+  if (a.error || one.access !== 'free') return null
+  const pages = readPages(one.pages)
+  if (!pages.length) return null
+  const two = obj(b.data)
+  const nextPages = readPages(two.pages).slice(0, 1)
+  return {
+    first: { n: 1, title: text(one.title) ?? item.units[0]?.title ?? '', headline: text(obj(one.point).headline), pages },
+    next: !b.error && text(two.title) ? { n: 2, title: text(two.title)!, pages: nextPages } : null,
+  }
+})

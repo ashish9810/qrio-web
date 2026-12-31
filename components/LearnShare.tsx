@@ -2,8 +2,9 @@
 import type { Metadata } from 'next'
 import CtaButton from './CtaButton'
 import ShareOpened from './ShareOpened'
+import LearnFreeRead from './LearnFreeRead'
 import { SITE_NAME, SITE_URL } from '@/lib/content'
-import type { LearnItem, LearnUnit } from '@/lib/learn'
+import type { FreeRead, LearnItem, LearnUnit } from '@/lib/learn'
 
 /** The shared key idea page (with a unit) and the book or case study page (without). */
 
@@ -13,7 +14,12 @@ const by = (item: LearnItem) => (item.author ? ` by ${item.author}` : '')
 
 export function learnMetadata(item: LearnItem, unit?: LearnUnit): Metadata {
   const path = `/learn/${item.kind}/${item.slug}${unit ? `/${unit.n}` : ''}`
-  const title = unit ? unit.line : `${item.title}${by(item)}`
+  // Main page titles say what a searcher types: "<book> summary", "<company> case study".
+  const title = unit
+    ? unit.line
+    : item.kind === 'book'
+      ? `${item.title} summary: ${item.units.length} key ideas${by(item)}`
+      : `${item.title} case study: ${item.units.length} chapters`
   const description = unit
     ? [unit.context, `Key idea ${unit.n} of ${item.units.length} from ${item.title}${by(item)}.`].filter(Boolean).join(' ')
     : item.about || `${KIND_NAME[item.kind]} on Qrio.`
@@ -34,7 +40,7 @@ export function learnMetadata(item: LearnItem, unit?: LearnUnit): Metadata {
   }
 }
 
-export default function LearnShare({ item, unit }: { item: LearnItem; unit?: LearnUnit }) {
+export default function LearnShare({ item, unit, read }: { item: LearnItem; unit?: LearnUnit; read?: FreeRead | null }) {
   const isBook = item.kind === 'book'
   const count = item.units.length
   const parts = isBook ? 'ideas' : 'chapters'
@@ -98,11 +104,13 @@ export default function LearnShare({ item, unit }: { item: LearnItem; unit?: Lea
       <div className="mt-7 grid text-center md:justify-start">
         <CtaButton
           location="learn"
-          label={`Read all ${count} ${parts} on Qrio`}
+          label={read ? `Get the Qrio app` : `Read all ${count} ${parts} on Qrio`}
           to={`${item.kind}:${item.slug}${unit ? `:${unit.n}` : ''}`}
         />
-        <p className="mt-3 text-[12.5px] text-muted">On Android</p>
+        <p className="mt-3 text-[12.5px] text-muted">{read ? `Or read ${isBook ? 'key idea' : 'chapter'} 1 free below` : 'On Android'}</p>
       </div>
+
+      {read && <LearnFreeRead item={item} read={read} />}
 
       {others.length > 0 && (
         <section className="mt-10">

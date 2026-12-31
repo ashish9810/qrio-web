@@ -39,6 +39,16 @@ export default function Footer() {
             </Link>
           </li>
           <li>
+            <Link href="/learn/book/psychology-of-money" className="hover:text-ink">
+              Book summary
+            </Link>
+          </li>
+          <li>
+            <Link href="/learn/case/netflix" className="hover:text-ink">
+              Case study
+            </Link>
+          </li>
+          <li>
             <Link href="/press" className="hover:text-ink">
               Press
             </Link>
