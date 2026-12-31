@@ -1,0 +1,70 @@
+{
+ "accent": "#B3261E",
+ "deep": "#7F1D14",
+ "glow": "#C2541F",
+ "tint": "#F6E6E1",
+ "circle": "#EFCFC6",
+ "mark": "#F8D9CF",
+ "soft": "#FBEDE8",
+ "line": "From DVDs to Hollywood",
+ "about": "How a DVD-by-post company beat Blockbuster, then Hollywood. Six chapters, from a CD in an envelope to one of the biggest studios in the world.",
+ "sources": "Netflix press releases (1998, 1999, 2007) and shareholder letters; Blockbuster annual reports; Marc Randolph, \"That Will Never Work\" (2019); Reed Hastings and Erin Meyer, \"No Rules Rules\" (2020); John Antioco, Harvard Business Review (2011); company announcements; contemporary press reports.",
+ "cover": "nf_hq",
+ "credit": "Coolcaesar · CC BY-SA 3.0",
+ "units": [
+  {
+   "n": 1,
+   "title": "The envelope",
+   "sub": "Could a video shop fit in a postbox?",
+   "color": "#A3161A",
+   "short": "If a business profits from customers' pain, someone will take that pain away",
+   "photo": "nf_env",
+   "credit": "BlueMint · CC BY 2.5"
+  },
+  {
+   "n": 2,
+   "title": "The price of no",
+   "sub": "Amazon wanted to buy them. They walked away.",
+   "color": "#1D3557",
+   "short": "The best move can be removing what everyone thinks you need",
+   "photo": "nf_hq",
+   "credit": "Coolcaesar · CC BY-SA 3.0"
+  },
+  {
+   "n": 3,
+   "title": "The day Blockbuster said no",
+   "sub": "A $50 million offer in Dallas.",
+   "color": "#B4531A",
+   "short": "Judge a rival by what it can do, not what it shows today",
+   "photo": "nf_bb",
+   "credit": "UpdateNerd · CC0"
+  },
+  {
+   "n": 4,
+   "title": "The war Netflix nearly lost",
+   "sub": "The giant woke up. And it was winning.",
+   "color": "#1F5F5B",
+   "short": "Leaders rarely miss the threat. They lose protecting this quarter",
+   "photo": "nf_hq2",
+   "credit": "Coolcaesar · CC BY-SA 4.0"
+  },
+  {
+   "n": 5,
+   "title": "Killing its own business",
+   "sub": "Streaming, and Netflix's worst year.",
+   "color": "#5B3A6B",
+   "short": "Kill your old business before someone else does",
+   "photo": "nf_reed",
+   "credit": "cellanr · CC BY-SA 2.0"
+  },
+  {
+   "n": 6,
+   "title": "Becoming Hollywood",
+   "sub": "From renting films to making them.",
+   "color": "#2F5D46",
+   "short": "Let go of what still works, before it stops working",
+   "photo": "nf_heist",
+   "credit": "dronepicr · CC BY 2.0"
+  }
+ ]
+}

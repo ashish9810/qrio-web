@@ -1,5 +1,18 @@
 import { cache } from 'react'
 import { getSupabase } from './supabase'
+import bookPom from './learn-looks/book_psychology-of-money.json'
+import caseNetflix from './learn-looks/case_netflix.json'
+
+/**
+ * The app ships the look (colours, cover, photos, one-line ideas) of its first
+ * titles inside itself (qrio/assets/reader); the server has none for them yet.
+ * The same looks are kept here so the web pages match the app. Copy a new one
+ * from the app when a title's look lives only in the app.
+ */
+const BUNDLED_LOOKS: Record<string, unknown> = {
+  'book:psychology-of-money': bookPom,
+  'case:netflix': caseNetflix,
+}
 
 /**
  * Shared key ideas (/learn/<kind>/<slug>[/<n>]): the public outline of a book
@@ -57,7 +70,7 @@ function photo(v: unknown): string | null {
 }
 
 function normalise(kind: LearnKind, r: Raw): LearnItem {
-  const look = obj(r.look)
+  const look = obj(r.look ?? BUNDLED_LOOKS[`${kind}:${String(r.slug)}`])
   const accent = color(look.accent, '#3B3BD6')
   const deep = color(look.deep, '#14142B')
   const looks = new Map(arr(look.units).map((u) => [Number(u.n), u]))
@@ -128,7 +141,7 @@ export type ReadPic =
 export type ReadPage = { blocks: ReadBlock[]; pic: ReadPic | null }
 export type FreeRead = {
   /** The free first idea or chapter in full. */
-  first: { n: number; title: string; headline: string | null; pages: ReadPage[] }
+  first: { n: number; title: string; headline: string | null; takeaway: string | null; pages: ReadPage[] }
   /** The start of the second one, cut short (the app shows the rest). */
   next: { n: number; title: string; pages: ReadPage[] } | null
 }
@@ -175,7 +188,7 @@ export const getFreeRead = cache(async (item: LearnItem): Promise<FreeRead | nul
   const two = obj(b.data)
   const nextPages = readPages(two.pages).slice(0, 1)
   return {
-    first: { n: 1, title: text(one.title) ?? item.units[0]?.title ?? '', headline: text(obj(one.point).headline), pages },
+    first: { n: 1, title: text(one.title) ?? item.units[0]?.title ?? '', headline: text(obj(one.point).headline), takeaway: keepMarks(obj(one.point).text), pages },
     next: !b.error && text(two.title) ? { n: 2, title: text(two.title)!, pages: nextPages } : null,
   }
 })

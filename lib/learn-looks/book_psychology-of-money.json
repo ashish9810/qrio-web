@@ -1,0 +1,127 @@
+{
+ "accent": "#2E6B52",
+ "deep": "#1F4A39",
+ "glow": "#3E7A60",
+ "tint": "#E4EEE7",
+ "circle": "#CFE1D5",
+ "mark": "#F3E1B0",
+ "soft": "#E9F2EC",
+ "about": "Why a janitor can die richer than a Wall Street star. Twelve short ideas on how people really behave with money.",
+ "cover": "cov_pom",
+ "credit": "",
+ "todo": [
+  "**Write your number.** How much is \"enough\" for you?",
+  "**Start one SIP on salary day.** Even ₹500.",
+  "**Count your cushion.** How many months could you live on savings?"
+ ],
+ "units": [
+  {
+   "n": 1,
+   "title": "Nobody is crazy with money",
+   "sub": "Why your parents trust gold and you trust stocks.",
+   "color": "#4F7A62",
+   "short": "Your money habits come from your own life",
+   "photo": "bk_gold",
+   "credit": "Public domain"
+  },
+  {
+   "n": 2,
+   "title": "Luck and risk are twins",
+   "sub": "Bill Gates had a friend who was just as brilliant.",
+   "color": "#B4531A",
+   "short": "Judge decisions, not results",
+   "photo": "bk_teletype",
+   "credit": "Rama, Musée Bolo · CC BY-SA 2.0 fr"
+  },
+  {
+   "n": 3,
+   "title": "Know your \"enough\"",
+   "sub": "Worth about $100 million. It wasn't enough.",
+   "color": "#1D3557",
+   "short": "Know your enough, or you never stop chasing",
+   "photo": "bk_gupta",
+   "credit": "World Economic Forum · CC BY-SA 2.0"
+  },
+  {
+   "n": 4,
+   "title": "Time beats talent",
+   "sub": "Warren Buffett's secret was not what you think.",
+   "color": "#7A5A12",
+   "short": "Start early and don't stop",
+   "photo": "bk_buffett",
+   "credit": "Mark Hirschey · CC BY-SA 2.0"
+  },
+  {
+   "n": 5,
+   "title": "Getting rich vs staying rich",
+   "sub": "He made $100 million in the 1929 crash. Then he lost it.",
+   "color": "#5B3A6B",
+   "short": "Getting rich needs risk. Staying rich needs humility",
+   "photo": "bk_1929",
+   "credit": "Public domain"
+  },
+  {
+   "n": 6,
+   "title": "A few big moments decide everything",
+   "sub": "Most bets fail. One or two change everything.",
+   "color": "#1F5F5B",
+   "short": "A few big moments drive most results",
+   "photo": "bk_bull",
+   "credit": "Rudolph A. Furtado · CC0"
+  },
+  {
+   "n": 7,
+   "title": "Nobody is looking at you in the car",
+   "sub": "What people really think when they see your car.",
+   "color": "#A3161A",
+   "short": "Nobody admires your car. They imagine themselves in it",
+   "photo": "bk_ferrari",
+   "credit": "Benlisquare · CC BY-SA 4.0"
+  },
+  {
+   "n": 8,
+   "title": "Savings buy freedom",
+   "sub": "You don't need a reason to save.",
+   "color": "#3E4E2C",
+   "short": "Savings buy freedom, even without a goal",
+   "photo": "bk_hammock",
+   "credit": "Bruno Rijsman · CC BY-SA 2.0"
+  },
+  {
+   "n": 9,
+   "title": "Reasonable beats perfect",
+   "sub": "The plan you keep beats the plan you quit.",
+   "color": "#2F4F6F",
+   "short": "Be reasonable, not perfectly rational",
+   "photo": "bk_scale",
+   "credit": "The Met · CC0"
+  },
+  {
+   "n": 10,
+   "title": "Fear is the entry fee",
+   "sub": "Market crashes are not a fine.",
+   "color": "#8C4A32",
+   "short": "Market falls are the fee for long-term gains",
+   "photo": "bk_2020",
+   "credit": "Vaikunda Raja · CC BY-SA 4.0"
+  },
+  {
+   "n": 11,
+   "title": "Play your own game",
+   "sub": "Two people, one stock, and both are right.",
+   "color": "#4A3B6B",
+   "short": "Play your own game",
+   "photo": "bk_floor",
+   "credit": "Thomas J. O'Halloran · Public domain"
+  },
+  {
+   "n": 12,
+   "title": "Bad news is louder",
+   "sub": "Why good news is so easy to miss.",
+   "color": "#2B5D52",
+   "short": "Bad news is loud. Good news grows quietly",
+   "photo": "bk_wright",
+   "credit": "John T. Daniels · Public domain"
+  }
+ ]
+}

@@ -1,4 +1,5 @@
-import { Fragment, type ReactNode } from 'react'
+/* eslint-disable @next/next/no-img-element -- photos are already small webp files, served as is */
+import { Fragment, type CSSProperties, type ReactNode } from 'react'
 import CtaButton from './CtaButton'
 import type { FreeRead, LearnItem, ReadPage } from '@/lib/learn'
 
@@ -78,14 +79,36 @@ export default function LearnFreeRead({ item, read }: { item: LearnItem; read: F
   const parts = isBook ? 'ideas' : 'chapters'
   const left = Math.max(item.units.length - 1, 0)
 
+  const u1 = item.units.find((u) => u.n === 1)
+
   return (
-    <section className="mt-12 border-t border-line pt-10">
-      <p className="eyebrow" style={{ color: item.accent }}>
-        {part} 1 of {item.units.length} · read it here
+    <section id="read" className="scroll-mt-20 pt-12 md:pt-16">
+      <p className="flex items-center gap-2 text-[13px] font-semibold tracking-[0.08em] uppercase" style={{ color: item.accent }}>
+        {part} 1 of {item.units.length}
+        <span className="rounded-full px-2 py-0.5 text-[11px] tracking-normal normal-case" style={{ background: item.tint, color: item.deep }}>
+          Free to read
+        </span>
       </p>
-      <h2 className="mt-2 font-serif text-[30px] leading-[1.2] font-medium">{read.first.title}</h2>
-      {read.first.headline && <p className="mt-3 text-[19px] leading-[1.5] font-medium text-ink">{read.first.headline}</p>}
+      <h2 className="mt-3 font-serif text-[clamp(30px,4.4vw,40px)] leading-[1.12] font-medium tracking-[-0.015em]">{read.first.title}</h2>
+      {read.first.headline && <p className="mt-3 text-[20px] leading-[1.45] text-ink/70">{read.first.headline}</p>}
+      {u1?.photo && (
+        <figure className="mt-7">
+          {/* Whole photo on the title's tint: old engravings are tall, company photos wide. */}
+          <div className="flex aspect-[16/10] items-center justify-center overflow-hidden rounded-2xl" style={{ background: item.tint }}>
+            <img src={u1.photo} alt="" loading="lazy" className="h-full w-full object-contain" />
+          </div>
+          {u1.credit && <figcaption className="mt-2 text-[12px] text-ink/45">Photo: {u1.credit}</figcaption>}
+        </figure>
+      )}
       <Pages pages={read.first.pages} accent={item.accent} />
+      {read.first.takeaway && (
+        <aside className="mt-8 rounded-2xl px-6 py-5" style={{ background: item.tint }}>
+          <p className="text-[12px] font-semibold tracking-[0.08em] uppercase" style={{ color: item.deep }}>
+            The takeaway
+          </p>
+          <p className="mt-2 font-serif text-[22px] leading-[1.35] text-ink">{rich(read.first.takeaway)}</p>
+        </aside>
+      )}
 
       {read.next && (
         <div className="relative mt-12 max-h-[260px] overflow-hidden" aria-hidden>
@@ -98,8 +121,8 @@ export default function LearnFreeRead({ item, read }: { item: LearnItem; read: F
         </div>
       )}
 
-      <div className="mt-4 rounded-2xl px-6 py-7 text-center text-white" style={{ background: item.deep }}>
-        <p className="font-serif text-[24px] leading-[1.25] font-medium">
+      <div className="mt-2 rounded-3xl px-6 py-9 text-center text-white shadow-[0_24px_48px_-20px_rgba(0,0,0,0.45)] md:px-10" style={{ background: item.deep }}>
+        <p className="font-serif text-[clamp(24px,3.6vw,30px)] leading-[1.2] font-medium">
           {left > 0 ? `${left} more ${parts} are waiting in the app` : 'Keep reading in the app'}
         </p>
         <p className="mx-auto mt-2 max-w-[440px] text-[15.5px] leading-[1.5] text-white/80">
@@ -107,7 +130,11 @@ export default function LearnFreeRead({ item, read }: { item: LearnItem; read: F
             ? `Read the rest of ${item.title} on Qrio, one short idea at a time, with your place saved.`
             : `Read how the rest of the ${item.title} story played out on Qrio, with your place saved.`}
         </p>
-        <div className="mt-5 grid justify-center">
+        {/* A white button in the title's colour: the site blue clashes with every card colour. */}
+        <div
+          className="mt-6 grid justify-center [&_.btn]:bg-white! [&_.btn]:text-[var(--deep)]! [&_.btn]:shadow-none! [&_.btn:hover]:bg-white/90!"
+          style={{ '--deep': item.deep } as CSSProperties}
+        >
           <CtaButton location="learn_locked" label="Continue in the Qrio app" to={`${item.kind}:${item.slug}:2`} />
         </div>
         <p className="mt-3 text-[12.5px] text-white/70">Free download on Android</p>

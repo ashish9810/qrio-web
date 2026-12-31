@@ -15,12 +15,12 @@ export default function Header() {
         </Link>
         <nav
           aria-label="Main"
-          className="flex items-center gap-[22px] text-[15px] text-muted"
+          className="flex items-center gap-[22px] text-[15px] text-muted [&_.btn]:whitespace-nowrap"
         >
           <Link href="/#how" className="hidden hover:text-ink md:inline">
             How it works
           </Link>
-          <Link href="/#creators" className="hover:text-ink">
+          <Link href="/#creators" className="hidden whitespace-nowrap hover:text-ink sm:inline">
             For creators
           </Link>
           <Link href="/watch" className="hidden hover:text-ink md:inline">
