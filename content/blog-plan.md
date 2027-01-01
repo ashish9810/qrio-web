@@ -79,7 +79,7 @@ Take the first row with status `todo`. After drafting set it to `drafted`. When 
 | 42 | what-is-pe-ratio | What is the P/E ratio, and how to read it | Staying informed | what is pe ratio, pe ratio meaning, nifty pe ratio | published |
 | 43 | what-is-market-cap | What is market cap, and what large, mid and small cap mean | Staying informed | what is market cap, market capitalisation meaning, large cap mid cap small cap | published |
 | 44 | best-newsletters-indian-startup-funding | Best newsletters and news sites to follow Indian startup funding (comparison) | Staying informed | news sites for indian startup funding, startup funding newsletter india | published |
-| 45 | apps-like-blinkist-business-startups-india | Apps like Blinkist for business and startups in India (comparison) | Staying informed | apps like blinkist, blinkist alternatives india | todo |
+| 45 | apps-like-blinkist-business-startups-india | Apps like Blinkist for business and startups in India (comparison) | Staying informed | apps like blinkist, blinkist alternatives india | published |
 
 Row 14 (short video apps) is an honest comparison list: include real alternatives (for example Inshorts, Seekho, YouTube Shorts channels, newsletters), verify each app's details on its own store page, be fair about where each is better, and add a one-line disclosure that we make Qrio. Research found no credible page ranking for this query, and AI assistants cite lists like it most.
 
